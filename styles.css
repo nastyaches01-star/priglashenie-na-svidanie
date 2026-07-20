@@ -1,0 +1,32 @@
+:root { --ink:#4c2830; --rose:#c8526b; --rose-deep:#a93451; --cream:#fff9f2; --line:#efd8d0; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; overflow:hidden; color:var(--ink); font-family:"Comfortaa", sans-serif; background:linear-gradient(135deg,#fff7ef 0%,#fce8e7 47%,#f8dce3 100%); }
+.page-shell { min-height:100vh; display:grid; place-items:center; padding:24px; position:relative; overflow:hidden; }
+.card { width:min(100%, 520px); min-height:550px; padding:52px 48px; border:1px solid rgba(255,255,255,.8); border-radius:32px; background:rgba(255,252,247,.78); box-shadow:0 24px 75px rgba(135,65,83,.16); text-align:center; backdrop-filter:blur(8px); position:relative; z-index:1; display:none; flex-direction:column; align-items:center; justify-content:center; animation:appear .55s ease both; }
+.card.active { display:flex; }
+.eyebrow { color:#bb6f7b; font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 17px; font-weight:700; }
+.heart { color:var(--rose); font-size:35px; line-height:1; margin-bottom:18px; filter:drop-shadow(0 5px 8px rgba(200,82,107,.22)); animation:pulse 2s ease-in-out infinite; }
+.heart-big { font-size:58px; margin-bottom:21px; }
+h1 { font-family:"Playfair Display", serif; font-size:clamp(34px,6vw,48px); line-height:1.12; margin:0; font-weight:600; letter-spacing:-.035em; }
+.subtitle, .final-message { font-size:14px; line-height:1.7; color:#8c6268; max-width:370px; margin:20px auto 0; }
+.answer-area { margin-top:35px; width:100%; height:60px; display:flex; justify-content:center; align-items:center; gap:17px; position:relative; }
+.button { border:0; border-radius:999px; min-width:120px; padding:15px 22px; font:700 14px "Comfortaa",sans-serif; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.button:hover { transform:translateY(-2px); }
+.button-primary { background:var(--rose); color:white; box-shadow:0 10px 20px rgba(190,67,93,.24); }
+.button-primary:hover { background:var(--rose-deep); box-shadow:0 14px 25px rgba(190,67,93,.3); }
+.button-secondary { background:white; color:#a45161; border:1px solid #f0cbd0; position:relative; }
+.form { width:100%; text-align:left; margin-top:26px; display:grid; gap:15px; }
+label { font-size:12px; color:#996973; font-weight:700; display:grid; gap:7px; }
+input, textarea { width:100%; border:1px solid var(--line); background:rgba(255,255,255,.76); border-radius:13px; padding:13px 14px; color:var(--ink); font:500 14px "Comfortaa",sans-serif; outline:none; transition:border-color .2s, box-shadow .2s; }
+input:focus, textarea:focus { border-color:#d47485; box-shadow:0 0 0 3px rgba(212,116,133,.13); }
+textarea { resize:vertical; min-height:104px; line-height:1.5; }
+.form .button { justify-self:center; margin-top:9px; min-width:190px; }
+.send-status { min-height:16px; margin:0; color:#b36d79; font-size:11px; line-height:1.4; text-align:center; }
+.summary { margin-top:24px; padding:14px 20px; border-radius:15px; background:#fff; color:#95616b; font-size:12px; line-height:1.65; min-height:20px; }
+.tiny { font-size:12px; color:#bd7783; margin:21px 0 0; }
+.glow { position:absolute; border-radius:50%; filter:blur(1px); opacity:.62; }
+.glow-one { width:330px; height:330px; top:-140px; left:-95px; background:#ffc9cf; }
+.glow-two { width:310px; height:310px; bottom:-125px; right:-85px; background:#f7c7b5; }
+.hearts span { position:absolute; color:#d48394; opacity:.3; font-size:26px; animation:float 7s ease-in-out infinite; }.hearts span:nth-child(1){top:13%;left:13%}.hearts span:nth-child(2){top:22%;right:14%;font-size:17px;animation-delay:-2s}.hearts span:nth-child(3){bottom:17%;left:11%;font-size:20px;animation-delay:-4s}.hearts span:nth-child(4){bottom:10%;right:20%;font-size:31px;animation-delay:-1s}
+@keyframes appear { from { opacity:0; transform:translateY(14px) scale(.985) } to { opacity:1; transform:none } } @keyframes pulse { 50% { transform:scale(1.12) } } @keyframes float { 50% { transform:translateY(-16px) rotate(8deg) } }
+@media (max-width:520px) { .card { min-height:530px; padding:42px 25px; border-radius:26px; } .answer-area { gap:10px; } .button { min-width:108px; } }

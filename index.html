@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Приглашение на свидание</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <div class="glow glow-one"></div>
+      <div class="glow glow-two"></div>
+      <div class="hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+
+      <section class="card step active" data-step="1">
+        <p class="eyebrow">маленькое приглашение</p>
+        <div class="heart">♥</div>
+        <h1>Пойдёшь со мной<br />на свидание?</h1>
+        <p class="subtitle">Обещаю, будет особенно хорошо.</p>
+        <div class="answer-area" id="answerArea">
+          <button class="button button-primary" id="yesButton">Да</button>
+          <button class="button button-secondary" id="noButton">Нет</button>
+        </div>
+      </section>
+
+      <section class="card step" data-step="2">
+        <p class="eyebrow">ура, я так рад!</p>
+        <div class="heart">♥</div>
+        <h1>Когда увидимся?</h1>
+        <p class="subtitle">Выбери удобные дату и время.</p>
+        <form class="form" id="dateForm">
+          <label>Дата<input id="date" name="date" type="date" required /></label>
+          <label>Время<input id="time" name="time" type="time" required /></label>
+          <button class="button button-primary" type="submit">Продолжить <span>→</span></button>
+        </form>
+      </section>
+
+      <section class="card step" data-step="3">
+        <p class="eyebrow">почти договорились</p>
+        <div class="heart">♥</div>
+        <h1>Какой отдых<br />тебе по душе?</h1>
+        <p class="subtitle">Напиши всё, что хочется: прогулка, кино, уютный ужин или что-то совсем другое.</p>
+        <form class="form" id="ideaForm">
+          <label>Твоя идея<textarea id="idea" name="idea" rows="4" placeholder="Например, прогулка у воды и кофе…" required></textarea></label>
+          <button class="button button-primary" id="sendButton" type="submit">Отправить <span>♥</span></button>
+          <p class="send-status" id="sendStatus" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card step finale" data-step="4">
+        <p class="eyebrow">свидание назначено</p>
+        <div class="heart heart-big">♥</div>
+        <h1>Спасибо!</h1>
+        <p class="final-message">Дело за мной — встретимся в назначенное время в назначенном месте.</p>
+        <div class="summary" id="summary"></div>
+        <p class="tiny">До скорой встречи ✨</p>
+      </section>
+    </main>
+    <script src="telegram-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
